@@ -18,7 +18,7 @@ class DestinationAncestorMatrixTests(unittest.TestCase):
         self.files = publisher.package_files()
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()  # macOS temp is a symlink
         self.external = self.root / "external"
         self.external.mkdir()
         self.sentinel = self.external / "private.sublime-package"
