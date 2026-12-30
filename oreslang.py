@@ -20,7 +20,7 @@ _STANDARD_DIAGNOSTIC = re.compile(
     re.IGNORECASE,
 )
 _ORESLANG_DIAGNOSTIC = re.compile(
-    r"Oreslang\s+(?:lexer|parse)\s+error\s+at\s+(\d+):(\d+):\s*(.*)$",
+    r"(?:AttoLang|Oreslang)\s+(?:lexer|parse)\s+error\s+at\s+(\d+):(\d+):\s*(.*)$",
     re.IGNORECASE,
 )
 
@@ -36,7 +36,7 @@ class _CompilerCheckCancelled(Exception):
 def _is_oreslang(view):
     if view is None or not view.is_valid() or view.size() == 0:
         return bool(view and view.file_name() and view.file_name().endswith((".ores", ".atto")))
-    return view.match_selector(0, "source.oreslang")
+    return view.match_selector(0, "source.atto") or view.match_selector(0, "source.oreslang")
 
 
 def _next_generation(view_id):
@@ -68,7 +68,7 @@ def _expand_command(view):
 
     filename = view.file_name()
     if not filename:
-        raise ValueError("save the .ores file before running oreslang check")
+        raise ValueError("save the source file before running compiler checks")
 
     window = view.window()
     project = window.project_file_name() if window else None
@@ -263,7 +263,7 @@ def _apply_diagnostics(view, diagnostics):
 
     if not regions:
         view.erase_regions(DIAGNOSTIC_KEY)
-        view.set_status("oreslang_diagnostics", "Oreslang: no diagnostics")
+        view.set_status("oreslang_diagnostics", "AttoLang: no diagnostics")
         return
 
     flags = sublime.DRAW_SQUIGGLY_UNDERLINE | sublime.DRAW_NO_FILL
@@ -290,7 +290,7 @@ def _apply_diagnostics(view, diagnostics):
 
     view.set_status(
         "oreslang_diagnostics",
-        "Oreslang: {} diagnostic{}".format(len(regions), "" if len(regions) == 1 else "s"),
+        "AttoLang: {} diagnostic{}".format(len(regions), "" if len(regions) == 1 else "s"),
     )
 
 
@@ -399,7 +399,7 @@ def _run_check(view, force_output=False):
     generation = _next_generation(view_id)
     if view.is_dirty():
         sublime.set_timeout(lambda: view.set_status(
-            "oreslang_diagnostics", "Save the .ores file before running compiler checks"), 0)
+            "oreslang_diagnostics", "Save the source file before running compiler checks"), 0)
         return
     starting_change = view.change_count()
     filename = os.path.abspath(view.file_name())
@@ -431,15 +431,15 @@ def _run_check(view, force_output=False):
         # A closed/edited tab must not publish a stale error or open a panel.
         return
     except FileNotFoundError:
-        output = "Oreslang CLI not found: {}".format(command[0])
+        output = "Configured CLI not found: {}".format(command[0])
         diagnostics = []
         return_code = 127
     except subprocess.TimeoutExpired:
-        output = "oreslang check timed out after {} ms".format(timeout_ms)
+        output = "Compiler check timed out after {} ms".format(timeout_ms)
         diagnostics = []
         return_code = 124
     except Exception as error:
-        output = "Failed to run oreslang check: {}".format(error)
+        output = "Failed to run compiler check: {}".format(error)
         diagnostics = []
         return_code = 1
 
@@ -457,7 +457,7 @@ def _run_check(view, force_output=False):
         if return_code != 0 and not diagnostics:
             view.set_status(
                 "oreslang_diagnostics",
-                "oreslang check failed; run Oreslang: Check File for output",
+                "Compiler check failed; run AttoLang: Check File for output",
             )
 
     sublime.set_timeout(finish, 0)

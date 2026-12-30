@@ -1,14 +1,14 @@
 [
   {
-    "caption": "Oreslang: Check File",
+    "caption": "AttoLang: Check File",
     "command": "oreslang_check_file"
   },
   {
-    "caption": "Oreslang: Clear Diagnostics",
+    "caption": "AttoLang: Clear Diagnostics",
     "command": "oreslang_clear_diagnostics"
   },
   {
-    "caption": "Preferences: Oreslang Settings",
+    "caption": "Preferences: AttoLang Settings",
     "command": "edit_settings",
     "args": {
       "base_file": "${packages}/Oreslang/Oreslang.sublime-settings"

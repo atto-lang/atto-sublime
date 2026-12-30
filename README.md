@@ -48,4 +48,4 @@ Before an actual transfer, coordinate with the [migration issue](https://github.
 
 ## Standalone lexical grammar preview
 
-`AttoLang.sublime-syntax` is a standalone lexical grammar preview for `.atto` and `.ores`, not a compiler or runtime guarantee. Install the pinned `requirements-dev.txt` and run `python -m unittest discover -s tests -p test_syntax.py` for the structural smoke tests. Contextual spellings such as `critical-read` remain non-reserved.
+`AttoLang.sublime-syntax` is a standalone lexical grammar preview for `.atto` and `.ores`, not a compiler or runtime guarantee. The **AttoLang: Check File** command accepts both the preview scope `source.atto` and the installed grammar scope `source.oreslang`. The installed package, CLI setting and command IDs retain their legacy names. Contextual spellings such as `critical-read` remain non-reserved.
