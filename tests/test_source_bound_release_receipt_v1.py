@@ -33,7 +33,7 @@ class ReceiptTests(unittest.TestCase):
         (self.root / "dist").mkdir()
         self.archive = self.root / "dist/Oreslang.sublime-package"
         self.archive.write_bytes(b"PK\x03\x04source-free-example-not-a-real-package")
-        self.env = {"GITHUB_REPOSITORY": "ores-truffle-oreslang/sublime-text-plugins",
+        self.env = {"GITHUB_REPOSITORY": "atto-lang/atto-sublime",
                     "EXPECTED_HEAD": self.head, "GITHUB_SHA": "b" * 40,
                     "GITHUB_EVENT_NAME": "pull_request", "GITHUB_REF": "refs/pull/145/merge",
                     "GITHUB_RUN_ID": "41002", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_JOB": "receipt"}
@@ -75,7 +75,9 @@ class ReceiptTests(unittest.TestCase):
     def test_malformed_security_context_rejected(self):
         invalid = [
             {"GITHUB_REPOSITORY": "evil/repo"},
-            {"GITHUB_REPOSITORY": "ores-truffle-oreslang/repo/../../secret"},
+            {"GITHUB_REPOSITORY": "ores-truffle-oreslang/sublime-text-plugins"},
+            {"GITHUB_REPOSITORY": "atto-lang-evil/atto-sublime"},
+            {"GITHUB_REPOSITORY": "atto-lang/repo/../../secret"},
             {"EXPECTED_HEAD": "A" * 40},
             {"EXPECTED_HEAD": "a" * 39},
             {"GITHUB_EVENT_NAME": "workflow_dispatch"},

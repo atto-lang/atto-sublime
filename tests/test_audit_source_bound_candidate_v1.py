@@ -14,7 +14,7 @@ from scripts.audit_source_bound_candidate_v1 import (AuditDenied, verify_candida
 
 A = "a" * 40
 B = "b" * 40
-REPO = "ores-truffle-oreslang/sublime-text-plugins"
+REPO = "atto-lang/atto-sublime"
 BASE = "/repos/" + REPO
 ZIP = b"zip container stub"
 
@@ -158,7 +158,7 @@ class CandidateAuditTests(unittest.TestCase):
 
     def test_forged_expectations_rejected_without_fetch(self):
         for repo,pr,aid,head,tree in [
-            ("evil/repo",7,91,A,B), (REPO,0,91,A,B),(REPO,7,0,A,B),
+            ("evil/repo",7,91,A,B), ("ores-truffle-oreslang/sublime-text-plugins",7,91,A,B), (REPO,0,91,A,B),(REPO,7,0,A,B),
             (REPO,7,91,"f",B),(REPO,7,91,A,"z"*40)
         ]:
             with self.assertRaisesRegex(AuditDenied,"INVALID_AUDIT_EXPECTATIONS"):

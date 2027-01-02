@@ -16,7 +16,7 @@ from scripts.verify_signed_main_attestation_v1 import (
 )
 
 HEAD = "a" * 40
-REPO_ID = 1402482919
+REPO_ID = 1448722122
 RUN_ID = 42314137217
 ATTEMPT = 1
 CONTENT = b"PK\x03\x04source-free-test-subject-only"
@@ -128,7 +128,8 @@ class SignedMainVerifierTests(unittest.TestCase):
     def test_invalid_repositories_heads_run_id_token_denied_before_gh(self):
         invalids = [
             {"repository": "evil/repo"},
-            {"repository": "ores-truffle-oreslang/other"},
+            {"repository": "atto-lang/other"},
+            {"repository": "ores-truffle-oreslang/sublime-text-plugins"},
             {"repository_id": 0},
             {"repository_id": True},
             {"source_sha": "A" * 40},

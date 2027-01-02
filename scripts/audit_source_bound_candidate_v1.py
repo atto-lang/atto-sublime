@@ -17,7 +17,7 @@ import zipfile
 
 SHA40 = re.compile(r"[a-f0-9]{40}\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
-REPOSITORY = re.compile(r"ores-truffle-oreslang/[A-Za-z0-9._-]+\Z")
+REPOSITORY = re.compile(r"atto-lang/[A-Za-z0-9._-]+\Z")
 MAX_ARCHIVE = 32 * 1024 * 1024
 MAX_SUBJECT = 16 * 1024 * 1024
 MAX_MANIFEST = 8 * 1024
@@ -47,7 +47,7 @@ def digest(v: object) -> bool:
 
 def github_get_json(token: str, path: str):
     if not isinstance(token, str) or not token or not isinstance(path, str) or not re.fullmatch(
-        r"/repos/ores-truffle-oreslang/[A-Za-z0-9._-]+/(?:pulls/[1-9][0-9]*|git/commits/[0-9a-f]{40}|actions/runs/[1-9][0-9]*|actions/runs/[1-9][0-9]*/attempts/[1-9][0-9]*/jobs\?per_page=100&page=[1-8]|actions/artifacts/[1-9][0-9]*)", path
+        r"/repos/atto-lang/[A-Za-z0-9._-]+/(?:pulls/[1-9][0-9]*|git/commits/[0-9a-f]{40}|actions/runs/[1-9][0-9]*|actions/runs/[1-9][0-9]*/attempts/[1-9][0-9]*/jobs\?per_page=100&page=[1-8]|actions/artifacts/[1-9][0-9]*)", path
     ):
         raise AuditDenied("GITHUB_METADATA_PATH_DENIED")
     connection = HTTPSConnection("api.github.com", timeout=10)
