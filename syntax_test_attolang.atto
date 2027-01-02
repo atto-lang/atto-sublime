@@ -1,0 +1,72 @@
+// SYNTAX TEST "Packages/Oreslang/AttoLang.sublime-syntax"
+let a = |"say "hi" there"|; susp
+//      ^^^^^^^^^^^^^^^^^^ string.quoted.raw.atto
+//                          ^^^^ keyword.effect.atto - string
+let a = |"C:\dir\"|; susp
+//           ^^^ string.quoted.raw.atto - constant.character.escape
+//                   ^^^^ keyword.effect.atto - string
+let a = ||'one '| two'||; susp
+//              ^^^^^ string.quoted.raw.atto
+//                        ^^^^ keyword.effect.atto - string
+let a = |"a""|; susp
+//              ^^^^ keyword.effect.atto - string
+let a = x |"a"|"b"; susp
+//         ^^^ string.quoted.double.atto
+//                  ^^^^ keyword.effect.atto - string
+return |"say "hi" x"|; susp
+//            ^^ string.quoted.raw.atto
+//                     ^^^^ keyword.effect.atto - string
+  let a = // note
+//           ^^^^ comment.line.double-slash.atto
+    |"say "hi" x"|; susp
+//         ^^ string.quoted.raw.atto
+//                  ^^^^ keyword.effect.atto - string
+let a = @|don't stop|; susp
+//        ^^^^^^^^^^ string.quoted.template.pipe.atto
+//                     ^^^^ keyword.effect.atto - string
+let a = @|http://x|; susp
+//             ^^^ string.quoted.template.pipe.atto - comment
+//                   ^^^^ keyword.effect.atto - string
+let a = @|x \| y|; susp
+//          ^^ constant.character.escape.atto
+//            ^^ string.quoted.template.pipe.atto
+//                 ^^^^ keyword.effect.atto - string
+let a = @@a.b*c|x "| a.b|a.b*c|; susp
+//                   ^^^^ string.quoted.template.pipe.atto
+//                               ^^^^ keyword.effect.atto - string
+let a = @|x ${ await f("|", @|y|) } z|; susp
+//             ^^^^^ meta.template.expression.atto keyword.concurrency.atto - string
+//                                 ^^ string.quoted.template.pipe.atto
+//                                      ^^^^ keyword.effect.atto - string
+let a = `x ${ f(`y ${ await g({ a: 1 }) }`, "`") } z`; susp
+//                    ^^^^^ keyword.concurrency.atto - string
+//                                                ^^ string.quoted.template.atto
+//                                                     ^^^^ keyword.effect.atto - string
+let a = `x \${ " `; susp
+//                  ^^^^ keyword.effect.atto - string
+  ifnot a !eq b then unless c fi
+//^^^^^ keyword.control.atto
+//        ^^^ keyword.operator.atto
+//                   ^^^^^^ keyword.control.atto
+pub ⧖ fnc f(); pub ∂ fnc g(); let a = ¬b;
+//  ^ keyword.effect.atto
+//                 ^ keyword.effect.atto
+//                                    ^ keyword.operator.atto
+let stop = 1; stop! worker; stop != b; w.stop();
+//  ^^^^ source.atto - keyword
+//            ^^^^^ keyword.concurrency.atto
+//                          ^^^^ source.atto - keyword
+//                                       ^^^^ source.atto - keyword
+  Map.new(); self.end(); 1..new
+//    ^^^ source.atto - keyword
+//           ^^^^ variable.language.atto
+//                ^^^ source.atto - keyword
+//                          ^^^ keyword.operator.atto
+let a = 0xFF_00 + 0o17 + 0b1010 + 1.5e-3 + 2i; sleep(60ms);
+//      ^^^^^^^ constant.numeric.hex.atto
+//                ^^^^ constant.numeric.octal.atto
+//                       ^^^^^^ constant.numeric.binary.atto
+//                                ^^^^^^ constant.numeric.decimal.atto
+//                                         ^^ constant.numeric.decimal.atto
+//                                                   ^^ constant.numeric.decimal.atto
+//                                                     ^^ keyword.other.unit.atto
