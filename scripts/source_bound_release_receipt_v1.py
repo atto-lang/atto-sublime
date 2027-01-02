@@ -12,7 +12,7 @@ import subprocess
 from typing import Mapping
 
 SHA = re.compile(r"[0-9a-f]{40}\Z")
-REPOSITORY = re.compile(r"ores-truffle-oreslang/[A-Za-z0-9._-]+\Z")
+REPOSITORY = re.compile(r"atto-lang/[A-Za-z0-9._-]+\Z")
 JOB_KEY = re.compile(r"[A-Za-z0-9_-]{1,100}\Z")
 MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
 

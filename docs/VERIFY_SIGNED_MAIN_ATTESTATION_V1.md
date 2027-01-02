@@ -37,7 +37,7 @@ been obtained, and a real main-triggered signed job has succeeded:
 ```sh
 GH_TOKEN=... python3 scripts/verify_signed_main_attestation_v1.py \
   --artifact ./Oreslang.sublime-package \
-  --repository ores-truffle-oreslang/sublime-text-plugins \
+  --repository atto-lang/atto-sublime \
   --repository-id <GITHUB_REPOSITORY_NUMERIC_ID> \
   --source-sha <ACTUAL_MAIN_COMMIT_40_HEX> \
   --raw-sha256 <ACTUAL_PACKAGE_SHA256_64_HEX> \
@@ -49,8 +49,8 @@ The verifier snapshots and hashes the raw package with no symlink/hardlink
 following, then uses official `gh attestation verify` **live GitHub lookup**,
 pinning exactly:
 
-- `--repo ores-truffle-oreslang/sublime-text-plugins`
-- `--signer-workflow ores-truffle-oreslang/sublime-text-plugins/.github/workflows/source-bound-release-provenance-v1.yml`
+- `--repo atto-lang/atto-sublime`
+- `--signer-workflow atto-lang/atto-sublime/.github/workflows/source-bound-release-provenance-v1.yml`
 - `--source-ref refs/heads/main`
 - `--source-digest <expected immutable 40-char SHA>`
 - `--cert-oidc-issuer https://token.actions.githubusercontent.com`

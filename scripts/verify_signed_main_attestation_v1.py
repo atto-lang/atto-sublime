@@ -19,7 +19,7 @@ from typing import Callable
 
 SHA40 = re.compile(r"[a-f0-9]{40}\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
-REPO = "ores-truffle-oreslang/sublime-text-plugins"
+REPO = "atto-lang/atto-sublime"
 WORKFLOW = ".github/workflows/source-bound-release-provenance-v1.yml"
 WORKFLOW_ID = f"{REPO}/{WORKFLOW}"
 REF = "refs/heads/main"
