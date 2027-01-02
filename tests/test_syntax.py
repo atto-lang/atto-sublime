@@ -43,6 +43,20 @@ class SyntaxTests(unittest.TestCase):
         self.assertTrue(any(r.get("pop") is True
                             for r in grammar["contexts"]["block-comment"]))
 
+    def test_current_compiler_words_have_rules(self):
+        rules = [regex.compile(r["match"]) for r in grammar["contexts"]["main"] if "scope" in r]
+        for word in ["susp", "ifnot", "unless", "export", "as", "new", "then", "over", "from",
+                     "of", "is", "eq", "neq", "!eq", "stop!", "\u29d6", "\u2202", "\u00ac",
+                     "0xFF_00", "0o17", "0b1010", "1_000", "1.5e-3", "2i", "60ms"]:
+            self.assertTrue(any(r.fullmatch(word) for r in rules), word)
+        for word in ["stop", "susp_end", "unless2", "ms"]:
+            self.assertFalse(any(r.fullmatch(word) for r in rules), word)
+
+    def test_tagged_template_and_raw_string_close_on_their_own_opener(self):
+        contexts = grammar["contexts"]
+        self.assertIn(r"\1\|", [r.get("match") for r in contexts["tagged-template"]])
+        self.assertIn(r"\2\1(?!\|)", [r.get("match") for r in contexts["raw-string"]])
+
 
 if __name__ == "__main__":
     unittest.main()
