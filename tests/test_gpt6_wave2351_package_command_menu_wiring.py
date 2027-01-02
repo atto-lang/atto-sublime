@@ -44,7 +44,9 @@ class InstalledCommandWiring(unittest.TestCase):
         pref = "${packages}/Oreslang/Oreslang.sublime-settings"
         self.assertEqual(palette[-1]["args"]["base_file"], pref)
         self.assertEqual(menu_commands[0]["args"]["base_file"], pref)
-        self.assertEqual(build["selector"], "source.oreslang")
+        self.assertEqual(build["selector"], "source.atto, source.oreslang")
+        self.assertEqual([item["caption"] for item in palette],
+                         ["AttoLang: Check File", "AttoLang: Clear Diagnostics", "Preferences: AttoLang Settings"])
         self.assertEqual(build["cmd"], ["oreslang", "check", "$file"])
         self.assertEqual(build["working_dir"], "$file_path")
         self.assertEqual(settings["cli_command"], ["oreslang", "check", "--format=json", "$file"])

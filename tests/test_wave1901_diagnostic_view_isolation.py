@@ -96,11 +96,11 @@ class ActiveViewDiagnostics(unittest.TestCase):
             self.assertEqual(args[0], self.plugin.DIAGNOSTIC_KEY)
             self.assertEqual([(r.a, r.b) for r in args[1]], [(1, 3)])
             self.assertEqual(options["annotations"], ["warning: local"])
-            self.assertEqual(view.status[-1][1], "Oreslang: 1 diagnostic")
+            self.assertEqual(view.status[-1][1], "AttoLang: 1 diagnostic")
             self.assertNotIn("foreign", repr(view.applied))
             self.plugin._apply_diagnostics(view, parsed[:1])
             self.assertEqual(view.erased, [self.plugin.DIAGNOSTIC_KEY])
-            self.assertEqual(view.status[-1][1], "Oreslang: no diagnostics")
+            self.assertEqual(view.status[-1][1], "AttoLang: no diagnostics")
 
 
 if __name__ == "__main__":

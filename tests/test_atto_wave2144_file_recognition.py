@@ -57,10 +57,23 @@ class AttoRecognition(unittest.TestCase):
                 return 6
             def match_selector(self, pos, selector):
                 self.selection = (pos, selector)
-                return selector == "source.oreslang"
+                return selector == self.scope
         view = View()
-        self.assertTrue(self.plugin._is_oreslang(view))
-        self.assertEqual(view.selection, (0, "source.oreslang"))
+        for scope in ("source.atto", "source.oreslang"):
+            view.scope = scope
+            self.assertTrue(self.plugin._is_oreslang(view))
+            self.assertEqual(view.selection, (0, scope))
+        view.scope = "source.other"
+        self.assertFalse(self.plugin._is_oreslang(view))
+
+    def test_current_and_legacy_text_diagnostics(self):
+        for brand in ("AttoLang", "Oreslang"):
+            for phase in ("lexer", "parse"):
+                message = f"{brand} {phase} error at 2:3: unexpected input"
+                result = self.plugin._parse_diagnostics(message, "main.atto")
+                self.assertEqual(len(result), 1)
+                self.assertEqual((result[0]["line"], result[0]["column"]), (2, 3))
+                self.assertEqual(result[0]["message"], "unexpected input")
 
 if __name__ == "__main__":
     unittest.main()

@@ -85,7 +85,7 @@ class RegionAdmission(unittest.TestCase):
         self.assertEqual([(region.a, region.b) for region in view.regions],
                          [(12, 15), (31, 32)])
         self.assertEqual(view.status[-1],
-                         ("oreslang_diagnostics", "Oreslang: 2 diagnostics"))
+                         ("oreslang_diagnostics", "AttoLang: 2 diagnostics"))
 
     def test_only_foreign_diagnostics_clears_stale_regions(self):
         module = self.plugin
@@ -98,7 +98,7 @@ class RegionAdmission(unittest.TestCase):
         self.assertEqual(view.regions, [])
         self.assertEqual(view.erased, [module.DIAGNOSTIC_KEY])
         self.assertEqual(view.status[-1],
-                         ("oreslang_diagnostics", "Oreslang: no diagnostics"))
+                         ("oreslang_diagnostics", "AttoLang: no diagnostics"))
 
 
 if __name__ == "__main__":
